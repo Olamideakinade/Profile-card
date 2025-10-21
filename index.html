@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HNG Stage 0 Profile Card</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <style>
+    /
+    
+:root {
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --primary-color: #007bff;
+    --border-color: #ddd;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f7f9;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+
+.profile-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    max-width: 800px;
+    width: 100%;
+    padding: 30px;
+    display: flex;
+    gap: 30px; 
+    border: 1px solid var(--border-color);
+}
+
+/* --- Avatar & Name Section --- */
+.profile-avatar {
+    flex-shrink: 0; 
+    text-align: center;
+    margin: 0; 
+}
+
+.profile-avatar img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.profile-avatar h2 {
+    font-size: 1.5em;
+    color: var(--text-color);
+}
+
+
+.profile-content {
+    flex-grow: 1;
+}
+
+.profile-content h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 4px;
+    font-size: 1.1em;
+}
+
+.bio {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* --- Time Styling --- */
+.time-container {
+    background-color: #e9f0f7;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    border-left: 5px solid var(--primary-color);
+}
+
+.time-value {
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+
+.lists-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.hobbies-section, .dislikes-section {
+    flex: 1;
+}
+
+.list {
+    list-style-type: none; /* Remove default bullet points */
+    padding-left: 0;
+}
+
+.list li {
+    background: #f1f1f1;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+/* --- Social Links Styling --- */
+.social-links-nav {
+    margin-top: 30px;
+}
+
+.social-links-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.social-links-list a {
+    text-decoration: none;
+    color: var(--card-bg); /* Use card background for contrast */
+    background-color: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: background-color 0.3s, transform 0.1s;
+    font-weight: 500;
+}
+
+.social-links-list a:hover {
+    background-color: #0056b3;
+}
+
+.social-links-list a:focus-visible {
+    outline: 3px solid #ffaa00; /* Visible focus style for accessibility */
+    outline-offset: 2px;
+}
+
+
+/* --- Responsiveness (Tablet and Mobile) --- */
+
+/* Breakpoint for tablet and smaller screens */
+@media (max-width: 768px) {
+    .profile-card {
+        flex-direction: column; /* Stack the avatar and content vertically */
+        align-items: center;
+        text-align: center;
+    }
+    
+    .profile-avatar {
+        width: 100%;
+    }
+    
+    .profile-avatar h2 {
+        margin-bottom: 20px;
+    }
+    
+    .profile-content {
+        width: 100%;
+        text-align: left; /* Keep content left-aligned for readability */
+    }
+
+    .social-links-list {
+        justify-content: center; /* Center links in mobile view */
+        flex-wrap: wrap; /* Allow links to wrap if needed */
+    }
+}
+
+/* --- Global Styles --- */
+:root {
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --primary-color: #007bff;
+    --border-color: #ddd;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f7f9;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Profile Card Styling --- */
+.profile-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    max-width: 800px; /* Max width for desktop view */
+    width: 100%;
+    padding: 30px;
+    display: flex;
+    gap: 30px; /* Space between avatar and content */
+    border: 1px solid var(--border-color);
+}
+
+/* --- Avatar & Name Section --- */
+.profile-avatar {
+    flex-shrink: 0; /* Prevents avatar from shrinking */
+    text-align: center;
+    margin: 0; /* Override default figure margin */
+}
+
+.profile-avatar img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.profile-avatar h2 {
+    font-size: 1.5em;
+    color: var(--text-color);
+}
+
+/* --- Content Styling --- */
+.profile-content {
+    flex-grow: 1;
+}
+
+.profile-content h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 4px;
+    font-size: 1.1em;
+}
+
+.bio {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* --- Time Styling --- */
+.time-container {
+    background-color: #e9f0f7;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    border-left: 5px solid var(--primary-color);
+}
+
+.time-value {
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+
+.lists-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.hobbies-section, .dislikes-section {
+    flex: 1;
+}
+
+.list {
+    list-style-type: none; /* Remove default bullet points */
+    padding-left: 0;
+}
+
+.list li {
+    background: #f1f1f1;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+/* --- Social Links Styling --- */
+.social-links-nav {
+    margin-top: 30px;
+}
+
+.social-links-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.social-links-list a {
+    text-decoration: none;
+    color: var(--card-bg); /* Use card background for contrast */
+    background-color: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: background-color 0.3s, transform 0.1s;
+    font-weight: 500;
+}
+
+.social-links-list a:hover {
+    background-color: #0056b3;
+}
+
+.social-links-list a:focus-visible {
+    outline: 3px solid #ffaa00; /* Visible focus style for accessibility */
+    outline-offset: 2px;
+}
+
+
+/* --- Responsiveness (Tablet and Mobile) --- */
+
+/* Breakpoint for tablet and smaller screens */
+@media (max-width: 768px) {
+    .profile-card {
+        flex-direction: column; /* Stack the avatar and content vertically */
+        align-items: center;
+        text-align: center;
+    }
+    
+    .profile-avatar {
+        width: 100%;
+    }
+    
+    .profile-avatar h2 {
+        margin-bottom: 20px;
+    }
+    
+    .profile-content {
+        width: 100%;
+        text-align: left; /* Keep content left-aligned for readability */
+    }
+
+    .social-links-list {
+        justify-content: center; /* Center links in mobile view */
+        flex-wrap: wrap; /* Allow links to wrap if needed */
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 20px;
+    }
+
+    .lists-container {
+        flex-direction: column; /* Stack Hobbies and Dislikes on super small screens */
+        gap: 15px;
+    }
+
+    .lists-container h3 {
+        margin-top: 0;
+    }
+}
+Breakpoint for smaller mobile screens */
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 20px;
+    }
+
+    .lists-container {
+        flex-direction: column; 
+        gap: 15px;
+    }
+
+    .lists-container h3 {
+        margin-top: 0;
+    }
+}
+
+  </style>
+
+    <article class="profile-card" data-testid="test-profile-card">
+
+        <figure class="profile-avatar">
+            <img 
+                src="dp.jpeg"
+                alt="A placeholder profile image" 
+                data-testid="test-user-avatar"
+            >
+            <h2 data-testid="test-user-name"> OlamideA</h2>
+        </figure>
+
+        <div class="profile-content">
+            
+            <p class="bio" data-testid="test-user-bio">
+                A passionate frontend developer.
+            </p>
+
+            <p class="time-container">
+                <span class="label">Current Time in Milliseconds:</span>
+                <span class="time-value" data-testid="test-user-time"></span>
+            </p>
+
+            <div class="lists-container">
+                <section class="hobbies-section">
+                    <h3>Hobbies</h3>
+                    <ul class="list" data-testid="test-user-hobbies">
+                        <li>Programming </li>
+                        <li>Playing the piano</li>
+                        <li>Playing games</li>
+                    </ul>
+                </section>
+                
+                <section class="dislikes-section">
+                    <h3>Dislikes</h3>
+                    <ul class="list" data-testid="test-user-dislikes">
+                        <li>I deslike bugs</li>
+                        
+                    </ul>
+                </section>
+            </div>
+
+            <nav class="social-links-nav">
+                <h3>Connect with me</h3>
+                <ul class="social-links-list" data-testid="test-user-social-links">
+                    <li>
+                        <a href="https://github.com/Olamideakinade" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           data-testid="test-user-social-github">
+                           GitHub
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://x.com" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           data-testid="test-user-social-twitter">
+                           X (Twitter)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://linkedin.com" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           data-testid="test-user-social-linkedin">
+                           LinkedIn
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </article>
+
+    <script>
+
+function updateCurrentTime() {
+    const timeElement = document.querySelector('[data-testid="test-user-time"]');
+    if (timeElement) {
+
+        timeElement.textContent = Date.now();
+    }
+}
+
+
+updateCurrentTime();
+
+
+setInterval(updateCurrentTime, 100); 
+
+
+    </script>
+    
+</body>
+</html>
